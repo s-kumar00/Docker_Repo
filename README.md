@@ -1,58 +1,39 @@
-# Install Jenkins using Docker Compose
+# 🐳 Jenkins on Docker
 
-This repository contains a Docker Compose configuration for a quick installation of Jenkins. This setup is not intended for production systems.
+A Docker Compose learning setup for a quick local Jenkins install. Not for production.
 
-Credits: This approach is mostly based on the [official instructions](https://www.jenkins.io/doc/book/installing/docker/) but takes advantage of Docker Compose (by using a `docker-compose.yml` file) to reduce the number of steps needed to get Jenkins up and running.
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED) ![Jenkins](https://img.shields.io/badge/Jenkins-LTS_JDK21-D24939)
 
-# Docker Installation
+## What's inside
 
-## Step 0
+- `Dockerfile`: Jenkins LTS (JDK 21) with the Docker CLI added
+- `docker-compose.yml`: Jenkins plus a Docker-in-Docker service over TLS
+- Persistent named volumes
+- Web UI on port 8080, agent port 50000
 
-Install Docker locally (probably using Docker Desktop is the easiest approach).
+## Run locally
 
-## Step 1
+Install Docker (for example Docker Desktop), then:
 
-Clone this repository or download its contents. 
-
-## Step 2
-
-Open a terminal window in the same directory where the `Dockerfile` from this repository is located. Build the Jenkins Docker image:
-
-```
+```bash
+git clone https://github.com/s-kumar00/Docker_Repo.git
+cd Docker_Repo
 docker build -t my-jenkins .
-```
-
-## Step 3
-
-Start Jenkins:
-
-```
 docker compose up -d
 ```
 
-## Step 4
+Open http://localhost:8080 and finish the setup wizard. Get the unlock password with:
 
-Open Jenkins by going to: [http://localhost:8080/](http://localhost:8080/) and finish the installation process.
-
-## Step 5
-
-If you wish to stop Jenkins and get back to it later, run:
-
-```
-docker compose down
+```bash
+docker exec my-jenkins cat /var/jenkins_home/secrets/initialAdminPassword
 ```
 
-If you wish to start Jenkins again later, just run the same command from Step 3.
+Stop with `docker compose down`. To also delete all data and images:
+`docker compose down --volumes --rmi all`
 
+## Credits
 
-# Removing Jenkins
+Mostly based on the [official Jenkins Docker instructions](https://www.jenkins.io/doc/book/installing/docker/),
+using Docker Compose to reduce the number of steps.
 
-Once you are done playing with Jenkins, maybe it is time to clean things up.
-
-Run the following command to terminate Jenkins and to remove all volumes and images used:
-
-```
-docker compose down --volumes --rmi all 
-```
-
-# Notes
+Set up by [Sikandar Kumar](https://github.com/s-kumar00).
